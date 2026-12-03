@@ -1,0 +1,197 @@
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    font-family: Arial, sans-serif;
+}
+
+.popup__container {
+    background: rgb(230, 231, 231);
+    border-radius: 12px;
+    padding: 20px;
+    width: min(600px, 100%);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.popup__close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    border: 0;
+}
+
+.popup__open { display: flex; }
+.popup__body-lock { overflow: hidden; }
+
+/* Instagram-style full post viewer */
+.popup__card-viewer {
+    padding: 18px;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.82);
+}
+
+.popup__card-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    width: min(1200px, 96vw);
+    height: min(88vh, 820px);
+    overflow: hidden;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.popup__card-image-container {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+}
+
+.popup__card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.popup__card-info {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    color: #111;
+    border-left: 1px solid #ddd;
+}
+
+/* The sidebar behaves like Instagram's comments/details panel. */
+.popup__card-info::before {
+    content: 'POST';
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding: 0 22px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.popup__card-info h2 {
+    margin: 0;
+    padding: 18px 22px 8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.popup__card-info p {
+    margin: 0;
+    padding: 0 22px 20px;
+    line-height: 1.5;
+    font-size: 14px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.popup__card-counter {
+    margin-top: auto;
+    padding: 14px 22px;
+    font-size: 12px;
+    color: #777;
+    border-top: 1px solid #e5e5e5;
+}
+
+.popup__card-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: #111;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.popup__card-arrow:disabled { display: none; }
+.popup__card-arrow--prev { left: 14px; }
+.popup__card-arrow--next { right: 374px; }
+
+.popup__card-container > .popup__close {
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: #111;
+    font-size: 24px;
+    line-height: 1;
+}
+
+@media (max-width: 800px) {
+    .popup__card-viewer { padding: 0; }
+
+    .popup__card-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) minmax(150px, 34vh);
+        width: 100vw;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+    }
+
+    .popup__card-image-container { min-height: 0; }
+
+    .popup__card-info {
+        border-left: 0;
+        border-top: 1px solid #ddd;
+        overflow-y: auto;
+    }
+
+    .popup__card-info::before { min-height: 50px; }
+    .popup__card-info p { max-height: 20vh; }
+
+    .popup__card-arrow--prev { left: 10px; }
+    .popup__card-arrow--next { right: 10px; }
+}
+
+@media (max-width: 480px) {
+    .popup { padding: 0; }
+
+    .popup__card-container {
+        grid-template-rows: minmax(0, 62vh) minmax(0, 38vh);
+    }
+
+    .popup__card-info h2 { padding: 14px 18px 6px; }
+    .popup__card-info p { padding: 0 18px 16px; font-size: 13px; }
+    .popup__card-counter { padding: 10px 18px; }
+}

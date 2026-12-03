@@ -1,0 +1,174 @@
+.top {
+  padding: 20px 0;
+}
+
+.top__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgb(15, 15, 15);
+  max-width: 60%;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.story-border {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    padding: 5px;
+    background: conic-gradient(
+        #feda75,
+        #fa7e1e,
+        #d62976,
+        #962fbf,
+        #4f5bd5,
+        #feda75
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.story-border:hover {
+    transform: scale(1.05);
+}
+
+.top__image {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.top__left {
+  flex: 0 0 auto;
+}
+
+.top__middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.top__middle h2 {
+  font-size: 22px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.top__middle p {
+  font-size: 14px;
+  color: #aaa; /* softer contrast for bio text */
+}
+
+.top__right {
+  display: flex;
+  flex-direction: row; /* buttons side by side like Instagram */
+  gap: 12px;
+}
+
+.top__user-info {
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: #ffffff;
+}
+
+.user-info__button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background-color: #262626;
+  color: #fff;
+  border: 1px solid #444;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+@media screen and (max-width: 700px) {
+    .top {
+        padding: 15px 0;
+    }
+
+    .top__container {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 16px;
+
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "profile"
+            "info"
+            "actions";
+
+        justify-items: center;
+        gap: 18px;
+    }
+
+    .top__left {
+        grid-area: profile;
+    }
+
+    .top__middle {
+        grid-area: info;
+
+        width: 100%;
+        padding: 0;
+
+        align-items: center;
+        text-align: center;
+    }
+
+    .top__right {
+        grid-area: actions;
+
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+    }
+
+    .story-border {
+        width: 145px;
+        height: 145px;
+        padding: 4px;
+    }
+
+    .top__image {
+        width: 137px;
+        height: 137px;
+    }
+
+    .top__user-info {
+        width: 100%;
+        max-width: none;
+
+        align-items: center;
+    }
+
+    .top__user-name h1 {
+        font-size: 22px;
+        margin: 0;
+    }
+
+    .top__user-description {
+        margin-top: 4px;
+        font-size: 14px;
+        color: #aaa;
+    }
+
+    .user-info__button {
+        min-height: 40px;
+        padding: 9px 18px;
+        font-size: 13px;
+    }
+}

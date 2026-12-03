@@ -1,0 +1,34 @@
+.header {
+    width: 100%;
+    max-width: 100%;
+    height: 82px;
+    padding: 0 clamp(16px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(12, 12, 14, .88);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    position: sticky;
+    top: 0;
+    z-index: 9000;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    overflow: hidden;
+}
+
+.header__image {
+    width: auto;
+    max-width: 70%;
+    height: 58px;
+    object-fit: contain;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+.header__image:hover { transform: scale(1.04); opacity: .9; }
+
+@media screen and (max-width: 600px) {
+    .header { height: 64px; }
+    .header__image { height: 44px; }
+    .nav__login { padding: 8px 10px; font-size: 12px; }
+}
